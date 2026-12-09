@@ -1,8 +1,10 @@
 import os
 from pathlib import Path
+
+from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-from dotenv import load_dotenv
+from google.genai.errors import APIError
 
 #imports necessarios para a utilização da ia 
 
@@ -42,11 +44,11 @@ class TechDevSim:
 
         try:
             return caminho.read_text(encoding="utf-8")
-        except Exception as erro:
+        except (OSError, UnicodeDecodeError) as erro:
             print(f"\n❌ Erro ao ler o arquivo: {erro}")
             return None
 
-    def iniciar_sessao_codigo(self) -> None:
+def iniciar_sessao_codigo(self) -> None:
         print("\n💻 [TECH_DEVSIM ATIVADO] — Copiloto de Código.")
         print("Dicas de uso:")
         print("  • Digite 'ler src/main.py' para eu analisar um arquivo do projeto.")
@@ -71,15 +73,24 @@ class TechDevSim:
                 if conteudo is None:
                     continue
 
-                pergunta = input("O que devo fazer com esse arquivo? (Enter para revisão geral) > ").strip()
-                instrucao = pergunta if pergunta else "Revise este código, aponte bugs e melhorias de PEP 8."
+                pergunta = input(
+                    "O que devo fazer com esse arquivo? (Enter para revisão geral) > "
+                ).strip()
+                instrucao = (
+                    pergunta
+                    if pergunta
+                    else "Revise este código, aponte bugs e melhorias de PEP 8."
+                )
 
-                prompt_final = f"{instrucao}\n\nArquivo `{caminho_arquivo}`:\n```python\n{conteudo}\n```"
+                prompt_final = (
+                    f"{instrucao}\n\nArquivo `{caminho_arquivo}`:\n"
+                    f"```python\n{conteudo}\n```"
+                )
 
             print("\n⚡ Sexta-Feira pensando...")
             try:
                 resposta = self.chat.send_message(prompt_final)
                 print(f"\n🤖 Sexta-Feira:\n{resposta.text}\n")
                 print("-" * 60)
-            except Exception as erro:
+            except APIError as erro:
                 print(f"\n❌ Erro na comunicação com a IA: {erro}\n")
