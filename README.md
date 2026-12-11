@@ -213,6 +213,54 @@ Os testes automatizados devem continuar independentes de chamadas reais à API: 
 
 ---
 
+
+## 📈 Atividade de Contribuição
+
+<div align="center">
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=pedrogarinalves-cpu&bg_color=020617&color=00E5FF&line=00E5FF&point=FFFFFF&area=true&hide_border=true&custom_title=Contribution%20Activity" alt="Gráfico de atividade de contribuição do GitHub" width="100%"/>
+
+</div>
+
+---
+
+## 🐍 Cobra de Contribuição
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/pedrogarinalves-cpu/pedrogarinalves-CPU/output/github-contribution-grid-snake-dark.svg" alt="Animação da cobra percorrendo o gráfico de contribuições do GitHub" width="100%"/>
+
+</div>
+
+> **Nota:** a cobra depende da execução bem-sucedida do workflow que gera o arquivo SVG na branch `output`. Se a imagem não aparecer, confira a aba [Actions do repositório de perfil](https://github.com/pedrogarinalves-cpu/pedrogarinalves-CPU/actions).
+
+---
+
+## 🎯 Roteiro de Aprendizagem
+
+O roadmap abaixo representa as trilhas de estudo e evolução técnica em andamento.
+
+```mermaid
+flowchart TD
+    A["Java e Programação Orientada a Objetos"] --> B["Spring Boot e APIs REST"]
+    B --> C["Arquitetura de Backend e Testes"]
+    C --> D["Segurança e Autenticação"]
+    D --> E["Docker e Nuvem"]
+
+    F["Python Fundamentals"] --> G["Gemini API Integration"]
+    G --> H["F.R.I.D.A.Y. AI Assistant"]
+    H --> I["AI Agents & LLM Applications"]
+
+    J["Residência em TIC 55"] --> K["Programming Logic & Python"]
+    K --> L["Databases & Software Projects"]
+
+    classDef current fill:#082f49,stroke:#00e5ff,color:#ffffff;
+    classDef future fill:#020617,stroke:#64748b,color:#cbd5e1;
+
+    class A,B,F,G,H,J,K current;
+    class C,D,E,I,L future;
+```
+
 <div align="center">
 
 ### ⚡ F.R.I.D.A.Y. — Building the Future, One Module at a Time.
