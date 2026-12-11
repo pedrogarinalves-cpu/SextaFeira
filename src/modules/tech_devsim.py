@@ -6,27 +6,25 @@ from google import genai
 from google.genai import types
 from google.genai.errors import APIError
 
-#imports necessarios para a utilização da ia 
-
-
 load_dotenv()
 
 
 class TechDevSim:
+    """Copiloto de desenvolvimento integrado à API Gemini."""
+
     def __init__(self) -> None:
         api_key = os.getenv("GEMINI_API_KEY")
         if not api_key:
             raise ValueError("Chave GEMINI_API_KEY não encontrada no arquivo .env")
 
         self.client = genai.Client(api_key=api_key)
-
         self.instrucao_sistema = (
             "Você é o módulo TECH_DEVSIM da assistente Sexta-Feira. "
-            "Atue como um Engenheiro de Software Sênior especialista em Python (PEP 8, Type Hints). "
-            "Ajude o usuário a programar, corrigir bugs e estudar para a FIAP. "
-            "Seja direto, didático e entregue código limpo."
+            "Atue como um Engenheiro de Software Sênior especialista em Python "
+            "(PEP 8, Type Hints). Ajude o usuário a programar, corrigir bugs e "
+            "estudar desenvolvimento de software. Seja direto, didático e "
+            "entregue código limpo."
         )
-
         self.chat = self.client.chats.create(
             model="gemini-2.5-flash",
             config=types.GenerateContentConfig(
@@ -48,7 +46,8 @@ class TechDevSim:
             print(f"\n❌ Erro ao ler o arquivo: {erro}")
             return None
 
-def iniciar_sessao_codigo(self) -> None:
+    def iniciar_sessao_codigo(self) -> None:
+        """Inicia a conversa interativa com o copiloto de código."""
         print("\n💻 [TECH_DEVSIM ATIVADO] — Copiloto de Código.")
         print("Dicas de uso:")
         print("  • Digite 'ler src/main.py' para eu analisar um arquivo do projeto.")
@@ -81,7 +80,6 @@ def iniciar_sessao_codigo(self) -> None:
                     if pergunta
                     else "Revise este código, aponte bugs e melhorias de PEP 8."
                 )
-
                 prompt_final = (
                     f"{instrucao}\n\nArquivo `{caminho_arquivo}`:\n"
                     f"```python\n{conteudo}\n```"
