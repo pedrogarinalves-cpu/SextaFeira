@@ -1,141 +1,222 @@
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=30&duration=3000&pause=1000&color=00E5FF&center=true&vCenter=true&width=700&lines=F.R.I.D.A.Y.+OS;Modular+AI+Assistant;Python+%7C+Automation+%7C+AI" alt="F.R.I.D.A.Y. Banner" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=30&duration=3000&pause=1000&color=00E5FF&center=true&vCenter=true&width=760&lines=F.R.I.D.A.Y.+OS;Modular+AI+Assistant;Python+%7C+Gemini+API+%7C+Automation" alt="F.R.I.D.A.Y. Banner" />
 
 <br/>
 
-<h3>🧠 Modular AI Assistant | CLI Engine</h3>
+<h3>🧠 Assistente Modular com IA | CLI Engine</h3>
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3.12+-00E5FF?style=for-the-badge&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Architecture-Modular-38BDF8?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Tests-Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Lint-Ruff-D7FF64?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/CI-GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Python-3.12+-00E5FF?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12+"/>
+  <img src="https://img.shields.io/badge/Google-Gemini_API-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Google Gemini API"/>
+  <img src="https://img.shields.io/badge/Architecture-Modular-38BDF8?style=for-the-badge" alt="Arquitetura modular"/>
+  <img src="https://img.shields.io/badge/Tests-Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest"/>
+  <img src="https://img.shields.io/badge/Lint-Ruff-D7FF64?style=for-the-badge" alt="Ruff"/>
+  <img src="https://img.shields.io/badge/CI-GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions"/>
+</p>
+
+<p>
+  <a href="https://github.com/pedrogarinalves-cpu/SextaFeira/actions"><img src="https://img.shields.io/github/actions/workflow/status/pedrogarinalves-cpu/SextaFeira/ci.yml?branch=main&label=CI&logo=githubactions" alt="Status do CI"/></a>
+  <a href="https://github.com/pedrogarinalves-cpu/SextaFeira"><img src="https://img.shields.io/github/last-commit/pedrogarinalves-cpu/SextaFeira?color=00E5FF" alt="Último commit"/></a>
 </p>
 
 </div>
 
 ---
 
-## ⚡ Visão Geral do Sistema
+## ⚡ Visão geral
 
-A **Sexta-Feira (F.R.I.D.A.Y.)** é uma assistente modular desenvolvida em Python, projetada para centralizar funcionalidades de automação, organização e suporte ao desenvolvimento de software.
+A **Sexta-Feira (F.R.I.D.A.Y.)** é uma assistente modular desenvolvida em Python, com interface de linha de comando (CLI) e integração com a **API Google Gemini**. O projeto está sendo construído para reunir ferramentas de apoio ao desenvolvimento de software, produtividade e organização financeira em uma única aplicação.
 
-Sua arquitetura permite o isolamento de diferentes módulos funcionais, mantendo o desacoplamento entre responsabilidades e facilitando a evolução do projeto.
+A proposta é manter uma arquitetura extensível: cada módulo possui uma responsabilidade específica, enquanto o núcleo central recebe as opções do usuário e direciona a execução.
 
-> 💡 **Conexão de Engenharia:** O projeto aplica conceitos de organização modular, validação, testes automatizados e integração contínua, inspirados nas práticas de qualidade utilizadas no ecossistema Java/Spring e adaptados ao desenvolvimento de soluções com Python e Inteligência Artificial.
+> **Estado do projeto:** versão CLI em desenvolvimento. O módulo TECH_DEVSIM já possui integração com Gemini; PRODUCTIVITY e FINANCIAL_QA estão representados no menu e ainda não possuem suas funcionalidades implementadas.
 
----
+## 🧭 Módulos
 
-## 🧭 Painel de Controle de Módulos
-
-### F.R.I.D.A.Y. ENGINE — V1 CLI
-
-Atualmente operando por uma interface de terminal, com utilização de Type Hints e organização modular.
-
-| Módulo | Identificador | Responsabilidade |
+| Módulo | Objetivo | Estado |
 |---|---|---|
-| 💻 Tech | `TECH_DEVSIM` | Validação de código e simulação de entrevistas |
-| 🏢 Productivity | `PRODUCTIVITY` | Organização de tarefas, atas e logs |
-| 💰 Financial | `FINANCIAL_QA` | Controle financeiro e projeções básicas |
+| 💻 `TECH_DEVSIM` | Copiloto de desenvolvimento com Gemini, conversa técnica e leitura de arquivos locais para análise de código | Em desenvolvimento — integração Gemini implementada |
+| 🏢 `PRODUCTIVITY` | Apoio à organização de tarefas, atas e registros | Planejado |
+| 💰 `FINANCIAL_QA` | Apoio a cálculos e organização financeira | Planejado |
 
-### 🔍 Detalhamento dos Módulos
+### 💻 TECH_DEVSIM — Copiloto de desenvolvimento
 
-#### 💻 Tech Development
-Analisador lógico para trechos de código Python, com validações orientadas às diretrizes PEP 8 e simulador de questões técnicas envolvendo algoritmos e desenvolvimento de software.
+O módulo utiliza o SDK `google-genai` para criar uma sessão de conversa com o modelo `gemini-2.5-flash`.
 
-#### 🏢 Productivity
-Módulo destinado à organização de tarefas, relatórios operacionais, atas e registros de progresso, com geração de arquivos estruturados.
+Funcionalidades presentes na implementação atual:
+- Envio de mensagens para o modelo Gemini.
+- Instrução de sistema direcionada a desenvolvimento de software e Python.
+- Leitura de arquivos locais em UTF-8 por meio do comando `ler <caminho>`.
+- Envio do conteúdo do arquivo junto à solicitação do usuário para análise.
+- Tratamento de erros da API por meio de `APIError`.
 
-#### 💰 Financial Management
-Motor de cálculos para controle financeiro pessoal, categorização de receitas e despesas e projeção básica de gastos.
+A leitura de arquivos é feita localmente pelo programa. Revise os arquivos que pretende compartilhar com o modelo antes de enviá-los.
 
----
+## 🏗️ Arquitetura
 
-## 🎨 Arquitetura e Fluxo de Execução
-
-O diagrama abaixo representa o fluxo de execução da interface CLI e o direcionamento das solicitações para os módulos internos.
+O fluxo atual parte da interface CLI, passa pelo núcleo de roteamento e chega ao módulo selecionado. No TECH_DEVSIM, as mensagens são encaminhadas ao cliente Gemini.
 
 ```mermaid
 flowchart TD
-    USER(["Terminal Input"])
-    MAIN["src/main.py"]
-    CORE["src/core/engenho.py"]
+    USER(["Usuário"])
+    MAIN["src/main.py<br/>Interface CLI"]
+    CORE["src/core/engenho.py<br/>Roteamento"]
+    TECH["TECH_DEVSIM<br/>src/modules/tech_devsim.py"]
+    GEMINI["Google Gemini API"]
+    PROD["PRODUCTIVITY<br/>Planejado"]
+    FIN["FINANCIAL_QA<br/>Planejado"]
 
-    TECH["TECH_DEVSIM"]
-    CORP["PRODUCTIVITY"]
-    FIN["FINANCIAL_QA"]
-
-    USER --> MAIN
-    MAIN --> CORE
-
+    USER --> MAIN --> CORE
     CORE -->|Opção 1| TECH
-    CORE -->|Opção 2| CORP
+    CORE -->|Opção 2| PROD
     CORE -->|Opção 3| FIN
-
-    TECH --> MAIN
-    CORP --> MAIN
-    FIN --> MAIN
-
-    MAIN --> USER
-
-    classDef core fill:#0b1329,stroke:#00e5ff,color:#ffffff;
-    classDef module fill:#001e2b,stroke:#38bdf8,color:#38bdf8;
-    class MAIN,CORE core;
-    class TECH,CORP,FIN module;
+    TECH --> GEMINI
+    GEMINI --> TECH
+    TECH --> CORE
+    PROD --> CORE
+    FIN --> CORE
+    CORE --> MAIN --> USER
 ```
 
----
-
-## ⚙️ Rigor Técnico & Qualidade
-
-- **Type Hints:** utilização de anotações de tipos para melhorar a legibilidade, documentação e análise estática do código.
-- **Testes Automatizados:** validação de comportamentos e regras por meio de Pytest.
-- **Linting:** utilização do Ruff para análise estática e padronização do código.
-- **Continuous Integration:** GitHub Actions executa verificações automatizadas e testes a cada push.
-- **Modularidade:** separação entre interface, lógica central e módulos funcionais.
-
----
-
-## 🏗️ Estrutura do Projeto
+### Estrutura atual
 
 ```text
-sexta-feira/
+SextaFeira/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
 ├── src/
+│   ├── __init__.py
 │   ├── main.py
-│   └── core/
-│       └── engenho.py
-└── tests/
-    └── test_agente.py
+│   ├── core/
+│   │   ├── __init__.py
+│   │   └── engenho.py
+│   └── modules/
+│       ├── __init__.py
+│       └── tech_devsim.py
+├── tests/
+│   └── test__agente.py
+├── .env                 # Criado localmente; não versionar
+├── .gitignore
+├── pyproject.toml
+├── requirements.txt
+└── README.md
 ```
+
+## 🧰 Tecnologias
+
+- **Python 3.12:** linguagem principal.
+- **Google Gen AI SDK (`google-genai`):** comunicação com a API Gemini.
+- **python-dotenv:** carregamento de variáveis de ambiente.
+- **Pytest:** testes automatizados.
+- **Ruff:** lint e análise estática.
+- **GitHub Actions:** integração contínua (CI).
+
+## 🚀 Como executar localmente
+
+### 1. Pré-requisitos
+
+- Python 3.12 ou superior.
+- Git.
+- Uma chave de API do Google AI Studio.
+
+### 2. Clonar o repositório
+
+```bash
+git clone https://github.com/pedrogarinalves-cpu/SextaFeira.git
+cd SextaFeira
+```
+
+### 3. Criar e ativar um ambiente virtual
+
+**Windows (PowerShell):**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+**Linux/macOS:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 4. Instalar as dependências
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 5. Configurar a chave Gemini
+
+Crie um arquivo chamado `.env` na raiz do projeto:
+
+```env
+GEMINI_API_KEY=sua_chave_aqui
+```
+
+Obtenha sua chave no [Google AI Studio](https://aistudio.google.com/app/apikey).
+
+**Segurança:** nunca coloque a chave diretamente no código, no README ou em commits. O arquivo `.env` já deve permanecer fora do Git por meio do `.gitignore`. Se uma chave for publicada acidentalmente, revogue-a e gere outra.
+
+### 6. Iniciar a aplicação
+
+```bash
+python -m src.main
+```
+
+No menu, selecione a opção `1` para abrir o TECH_DEVSIM. Digite `sair` para retornar ao menu principal.
+
+## 🧪 Testes e qualidade de código
+
+Execute os testes localmente:
+
+```bash
+python -m pytest -q
+```
+
+Execute a análise do Ruff:
+
+```bash
+ruff check src tests
+```
+
+O projeto possui um workflow de **GitHub Actions** em `.github/workflows/ci.yml`. Ele é acionado em pushes e pull requests direcionados à branch `main`, configura Python 3.12, instala as dependências, executa o Ruff e roda os testes com Pytest.
+
+Acompanhe as execuções na aba [Actions](https://github.com/pedrogarinalves-cpu/SextaFeira/actions).
+
+## 🔐 Variáveis de ambiente
+
+| Variável | Finalidade | Obrigatória |
+|---|---|---|
+| `GEMINI_API_KEY` | Autenticar as chamadas à API Gemini | Sim para iniciar o TECH_DEVSIM |
+
+Os testes automatizados devem continuar independentes de chamadas reais à API: prefira mocks para validar comportamentos que dependem do Gemini.
+
+## 🗺️ Roadmap
+
+- [x] Estrutura inicial modular e interface CLI.
+- [x] Roteamento entre os módulos.
+- [x] Integração inicial do TECH_DEVSIM com Gemini.
+- [x] Leitura de arquivos locais para análise pelo copiloto.
+- [x] Pipeline CI com Ruff e Pytest.
+- [ ] Ampliar a cobertura de testes unitários e mocks do SDK Gemini.
+- [ ] Separar a integração Gemini em um cliente dedicado.
+- [ ] Implementar memória e persistência do histórico de conversas.
+- [ ] Desenvolver os módulos PRODUCTIVITY e FINANCIAL_QA.
+- [ ] Avaliar uma API com FastAPI e uma interface web.
 
 ---
-
-## 🔮 Roadmap de Evolução
-
-```mermaid
-flowchart LR
-    A["STAGE 01<br/>CLI ENGINE<br/>Python + Rules"]
-    B["STAGE 02<br/>INTELLIGENT ROUTING<br/>Gemini API"]
-    C["STAGE 03<br/>DISTRIBUTED SERVICES<br/>FastAPI + MySQL"]
-
-    A --> B --> C
-
-    classDef current fill:#001e2b,stroke:#00e5ff,color:#00e5ff;
-    classDef future fill:#0b1329,stroke:#38bdf8,color:#ffffff;
-
-    class A current;
-    class B,C future;
-```
 
 <div align="center">
 
 ### ⚡ F.R.I.D.A.Y. — Building the Future, One Module at a Time.
 
-</div>
+Desenvolvido com Python, curiosidade e foco em engenharia de software.
 
+</div>
